@@ -451,7 +451,7 @@ async function streamApiOpenProfile({ req, res, params, settings, profile, resol
         const launchMessage = await launchProfileHandler(
             { sender },
             profile.id,
-            settings.watermarkStyle === 'banner' || settings.watermarkStyle === 'off' ? settings.watermarkStyle : 'enhanced',
+            settings.watermarkStyle === 'banner' || settings.watermarkStyle === 'enhanced' ? settings.watermarkStyle : 'off',
             lang,
             { launchArgsOverride: launchOverrideArgs }
         );
@@ -2792,7 +2792,7 @@ async function handleApiRequest(method, pathname, body, params, context = {}) {
         const launchMessage = await launchProfileHandler(
             launchEvent,
             profile.id,
-            settings.watermarkStyle === 'banner' || settings.watermarkStyle === 'off' ? settings.watermarkStyle : 'enhanced',
+            settings.watermarkStyle === 'banner' || settings.watermarkStyle === 'enhanced' ? settings.watermarkStyle : 'off',
             lang,
             { launchArgsOverride: launchOverrideArgs }
         );
@@ -3412,7 +3412,7 @@ async function launchOrFocusProfileFromTray(profileId) {
                 await launchProfileHandler(
                     launchEvent,
                     profile.id,
-                    settings.watermarkStyle === 'banner' || settings.watermarkStyle === 'off' ? settings.watermarkStyle : 'enhanced'
+                    settings.watermarkStyle === 'banner' || settings.watermarkStyle === 'enhanced' ? settings.watermarkStyle : 'off'
                 );
             } catch (e) { }
         }
@@ -3426,7 +3426,7 @@ async function launchOrFocusProfileFromTray(profileId) {
         await launchProfileHandler(
             launchEvent,
             profile.id,
-            settings.watermarkStyle === 'banner' || settings.watermarkStyle === 'off' ? settings.watermarkStyle : 'enhanced'
+            settings.watermarkStyle === 'banner' || settings.watermarkStyle === 'enhanced' ? settings.watermarkStyle : 'off'
         );
     } catch (err) {
         dialog.showErrorBox('启动环境失败', String(err?.message || err || '未知错误'));
@@ -3797,7 +3797,7 @@ async function generateExtension(profilePath, fingerprint, profileName, watermar
         ],
         action: { default_popup: "popup.html" }
     };
-    const style = watermarkStyle === 'banner' || watermarkStyle === 'off' ? watermarkStyle : 'enhanced';
+    const style = watermarkStyle === 'banner' || watermarkStyle === 'enhanced' ? watermarkStyle : 'off';
     const scriptContent = getInjectScript(fingerprint, profileName, style);
     await fs.writeFile(path.join(extDir, 'content.js'), scriptContent);
 
@@ -6054,7 +6054,7 @@ const launchProfileHandler = async (event, profileId, watermarkStyle, preferredL
         }
 
         // 1. 生成 GeekEZ Guard 扩展（使用传递的水印样式）
-        const style = watermarkStyle === 'banner' || watermarkStyle === 'off' ? watermarkStyle : 'enhanced';
+        const style = watermarkStyle === 'banner' || watermarkStyle === 'enhanced' ? watermarkStyle : 'off';
         await passkeyRuntimes.get(profileId)?.manager?.flush();
         await passkeyRuntimes.get(profileId)?.manager?.close();
         await readPasskeyStore(profileId);

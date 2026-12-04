@@ -12,7 +12,7 @@ export const useSettingsStore = defineStore('settings', {
         apiPort: 12138,
         apiRunning: false,
         apiStarting: false,
-        watermarkStyle: 'enhanced',
+        watermarkStyle: 'off',
         userExtensions: [],
         defaultBookmarks: [],
         defaultBookmarkScope: { mode: 'all', tags: [] },
@@ -37,9 +37,9 @@ export const useSettingsStore = defineStore('settings', {
                 this.enableApiServer = settings.enableApiServer || false;
                 this.closeBehavior = settings.closeBehavior === 'quit' ? 'quit' : 'tray';
                 this.apiPort = settings.apiPort || 12138;
-                this.watermarkStyle = settings.watermarkStyle === 'banner' || settings.watermarkStyle === 'off'
+                this.watermarkStyle = settings.watermarkStyle === 'banner' || settings.watermarkStyle === 'enhanced'
                     ? settings.watermarkStyle
-                    : 'enhanced';
+                    : 'off';
                 this.defaultBookmarks = Array.isArray(settings.defaultBookmarks)
                     ? settings.defaultBookmarks.map(item => ({
                         id: String(item?.id || globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`),
@@ -164,7 +164,7 @@ export const useSettingsStore = defineStore('settings', {
         },
 
         async saveWatermarkStyle(style) {
-            const nextStyle = style === 'banner' || style === 'off' ? style : 'enhanced';
+            const nextStyle = style === 'banner' || style === 'enhanced' ? style : 'off';
             this.watermarkStyle = nextStyle;
             localStorage.setItem('geekez_watermark_style', nextStyle);
             await ipcService.saveSettings({ watermarkStyle: nextStyle });
