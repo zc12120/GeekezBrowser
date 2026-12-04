@@ -1386,6 +1386,9 @@ function normalizeSettingsSnapshot(settings) {
     nextSettings.notify = !!nextSettings.notify;
     nextSettings.userExtensions = normalizeUserExtensions(nextSettings.userExtensions || []);
     nextSettings.closeBehavior = normalizeCloseBehavior(nextSettings.closeBehavior);
+    nextSettings.watermarkStyle = nextSettings.watermarkStyle === 'banner' || nextSettings.watermarkStyle === 'enhanced'
+        ? nextSettings.watermarkStyle
+        : 'off';
     nextSettings.defaultBookmarks = normalizeDefaultBookmarks(nextSettings.defaultBookmarks);
     nextSettings.defaultBookmarkScope = normalizeTagScope(nextSettings.defaultBookmarkScope);
     nextSettings.defaultPasswordScope = normalizeTagScope(nextSettings.defaultPasswordScope);
