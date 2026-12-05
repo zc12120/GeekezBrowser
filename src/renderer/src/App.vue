@@ -1,7 +1,5 @@
 <template>
 
-    <div class="window-drag-region" aria-hidden="true"></div>
-
     <div id="splash" v-if="showSplash" :class="{ 'fade-out': isFadingOut }">
         <div class="glitch-wrapper">
             <div class="glitch-text" data-text="GeekEZ">GeekEZ</div>

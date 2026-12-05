@@ -229,9 +229,9 @@ onUnmounted(() => {
 .sync-summary > div > :last-child { text-align: right; overflow-wrap: anywhere; }
 .sync-command-row { display: flex; align-items: center; gap: 8px; }
 .sync-command-spacer { flex: 1; }
-.sync-dialog-overlay { z-index: 2000; -webkit-app-region: no-drag; }
+.sync-dialog-overlay { z-index: 2000; }
 .sync-dialog { width: min(620px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 20px; border-radius: 8px; border-color: var(--border); color: var(--text-primary); font-size: 13px; outline: none; }
-.sync-dialog * { letter-spacing: 0; -webkit-app-region: no-drag; }
+.sync-dialog * { letter-spacing: 0; }
 .sync-dialog-header { align-items: center; gap: 12px; margin-bottom: 0; padding-bottom: 12px; }
 .sync-dialog-header h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-primary); }
 .sync-dialog-body { overflow-y: auto; min-height: 0; padding: 4px 0; }

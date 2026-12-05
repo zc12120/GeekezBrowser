@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 dist/
 release/
 userData/
@@ -14,3 +14,4 @@ tools/
 out/
 *.log
 *.exe
+test-results/

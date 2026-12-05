@@ -160,7 +160,7 @@ function resetDirectory() {
 
 <style>
 .advanced-settings { min-width: 0; padding: 0 10px 12px; color: var(--text-primary); font-size: 13px; letter-spacing: 0; }
-.advanced-settings *, .advanced-settings button, .advanced-settings input, .advanced-settings select { -webkit-app-region: no-drag; letter-spacing: 0; }
+.advanced-settings *, .advanced-settings button, .advanced-settings input, .advanced-settings select { letter-spacing: 0; }
 .advanced-group { border-bottom: 1px solid var(--border); }
 .advanced-group:last-of-type { border-bottom: 0; }
 .advanced-summary { display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 16px 2px; border-radius: 4px; list-style: none; cursor: pointer; }
